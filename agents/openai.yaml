@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mermaid 转 PNG"
+  short_description: "将 Mermaid 图稳定渲染为 PNG，并可复制到剪贴板"
+  default_prompt: "Use $mermaid-to-png to render this Mermaid diagram as a PNG and copy it to my clipboard."
