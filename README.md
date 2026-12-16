@@ -32,10 +32,21 @@ flowchart TD
     B --> C[复制到剪贴板]
 ```
 
-也可以直接运行脚本：
+也可以在终端里直接运行脚本。按上面的步骤安装后，在 `diagram.mmd` 所在目录执行以下命令，生成 `diagram.png` 并复制到 macOS 剪贴板。
 
 ```bash
-python3 scripts/render_mermaid.py diagram.mmd diagram.png --clipboard
+python3 ~/.codex/skills/mermaid-to-png/scripts/render_mermaid.py diagram.mmd diagram.png --clipboard
+```
+
+如果手头只有一段 Mermaid 源码，可以用 `-` 从标准输入读取，省去创建 `.mmd` 文件的步骤。下面的命令会在当前目录生成 `review.png`。
+
+```bash
+python3 ~/.codex/skills/mermaid-to-png/scripts/render_mermaid.py - review.png --theme neutral <<'MMD'
+flowchart LR
+    A[提交修改] --> B{评审通过?}
+    B -->|是| C[合并]
+    B -->|否| A
+MMD
 ```
 
 常用选项：
